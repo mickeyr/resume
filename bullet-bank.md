@@ -1,13 +1,13 @@
 # Bullet bank
 
 ## AI agents and LLM systems
-- Automated the first 20 minutes [CHECK] of every production alert investigation with an agentic triage pipeline on AWS Bedrock AgentCore that posts evidence-backed verdicts to Slack and GitHub. (2026)
-- Built an AI software factory on Claude Code that turns labeled GitHub issues into gated pull requests through 8 [CHECK] agent roles: intake, spec, builder, code, security, UI and UX review, and approval. (2026)
+- Automated the first 30 to 60 minutes of every production alert investigation with an agentic triage pipeline on AWS Bedrock AgentCore that empowers engineers to triage unfamiliar codebases and posts evidence-backed verdicts to Slack and GitHub. (2026)
+- Built an AI software factory for Claude Code and Antigravity that turns labeled GitHub issues into gated pull requests through 8 agent roles: intake, spec, builder, code, security, UI and UX review, and approval. (2026)
 - Designed PHI egress controls for an LLM triage agent: a Bedrock guardrail, keyword-anchored MRN, member ID, DOB and email screens, and enum-only external output, so PHI never leaves the AWS organization. (2026)
-- Shipped DLQ auto-remediation for the triage agent: a cross-account actuator Lambda redrives enrolled dead-letter queues on high-confidence verdicts behind three [CHECK] independent gates, with PurgeQueue explicitly denied. (2026)
-- Made agent remediation retry-safe with operation IDs and one DynamoDB TransactWriteItems claim, then enrolled 10 [CHECK] prod FIFO DLQs in dry-run mode, verified end to end on a health system client's queue. (2026)
-- Built an evaluation system for the LLM triage pipeline: per-episode tracing across four [CHECK] Lambdas into DynamoDB and S3, plus a grading viewer with a five-dimension [CHECK] rubric, scoreboard and confusion matrix. (2026)
-- Isolated the triage agent's network and access: centralized VPC endpoints with 0.0.0.0/0 egress removed, 8 [CHECK] read-only tool Lambdas behind an AgentCore gateway, and scoped read roles in 5 [CHECK] client accounts. (2026)
+- Shipped DLQ auto-remediation for the triage agent: a cross-account actuator Lambda redrives enrolled dead-letter queues on high-confidence verdicts behind three independent gates, with PurgeQueue explicitly denied. (2026)
+- Made agent remediation retry-safe with operation IDs and one DynamoDB TransactWriteItems claim, then enrolled 11 prod FIFO DLQs in dry-run mode, verified end to end on a health system client's queue. (2026)
+- Built an evaluation system for the LLM triage pipeline: per-episode tracing across four Lambdas into DynamoDB and S3, plus a grading viewer with a seven-dimension rubric, scoreboard and confusion matrix. (2026)
+- Isolated the triage agent's network and access: centralized VPC endpoints with 0.0.0.0/0 egress removed, 14 read-only tool Lambdas behind an AgentCore gateway, and scoped read roles in 4 client accounts. (2026)
 - Collapsed 24,240 [CHECK] log lines into 7 [CHECK] templates and lifted matched failure lines from 0 to 5 [CHECK] by searching SQS message IDs over open-ended windows for failures logged a day after enqueue. (2026)
 - Added SQS-to-ECS consumer discovery to the triage dossier, which resolves an unmapped DLQ's log group across 17 [CHECK] clusters and 81 [CHECK] services in under 4 seconds [CHECK]. (2026)
 - Turned a prod DLQ alert from "unknown" into a high-confidence downstream_timeout diagnosis backed by 15 [CHECK] correlated log lines by sampling SQS dead-letter queues before manifest lookup. (2026)
@@ -20,15 +20,15 @@
 - Fixed failed investigations of retried and replayed alerts by giving each Bedrock harness invocation its own session, and corrected token accounting that logged 12 [CHECK] input tokens for a roughly 178K-token [CHECK] run. (2026)
 - Kept patient identifiers out of CloudTrail-recorded queries by narrowing terminating-error log searches to the failing message's trigger entry ID, which surfaced FHIR OperationOutcome text in 15 [CHECK] lines. (2026)
 - Cut needless human escalations of dependency updates (3 of 4 [CHECK] in one run) by rewriting the approver agent's risk rules, and removed 4 [CHECK] duplicate PRs per run by fixing Dependabot updates in place. (2026)
-- Taught the factory's intake agent to split oversized issues into 2 to 5 [CHECK] linked GitHub sub-issues, file follow-ups, wait on Depends-on links and flag overlapping work across parallel jobs. (2026)
+- Taught the factory's intake agent to split oversized issues into 2 or more linked GitHub sub-issues, file follow-ups, wait on Depends-on links and flag overlapping work across parallel jobs. (2026)
 - Required UI and UX reviewer agents to report a fixed "Page check" result, backed by a Playwright fallback and a canned-data admin UI preview, so reviews cannot claim pages that never rendered. (2026)
 
 ## AI-assisted engineering and developer tooling
 - Delivered gateway security fixes through an AI subagent workflow: written spec and plan, a fresh implementer per task, per-task review loops, and a whole-branch review that caught 2 [CHECK] real defects. (2026)
 - Directed Claude Code as the coding agent for .NET API gateway permissions, rate limiting and usage credits, with every change gated on the full automated test suite. (2026)
 - Turned generic container and CI hardening playbooks into AI-generated, repo-specific plans, then executed them as small stacked PRs across four core service repositories. (2026)
-- Wrote the factory's Python job engine, which runs up to 3 [CHECK] issues in parallel in isolated git worktrees under OS file locks, with a quality gate and merges pinned to the gated commit. (2026)
-- Made factory merges wait for every GitHub check on the exact commit, which ended false escalations from merging mid-CI, and routed merge conflicts back to builder agents, capped at 2 [CHECK] hand-offs per job. (2026)
+- Wrote the factory's Python job engine, which runs up to 3 issues in parallel in isolated git worktrees under OS file locks, with a quality gate and merges pinned to the gated commit. (2026)
+- Made factory merges wait for every GitHub check on the exact commit, which ended false escalations from merging mid-CI, and routed merge conflicts back to builder agents, capped at 2 hand-offs per job. (2026)
 - Ported the factory to Claude Code cloud sessions (GraphQL to REST GitHub calls, git-push state publishing, self-started dockerd, Docker Hub retries), where all 871 [CHECK] integration tests ran. (2026)
 - Built a shared job-state store on a GitHub branch with a live dashboard that validates untrusted branch content, escapes injected HTML and loads a 30-job [CHECK] branch in about a second [CHECK]. (2026)
 - Stopped parallel agent builds from contaminating each other by disabling shared MSBuild, compiler and Razor build servers per gate run and failing any run whose output names another job's worktree. (2026)
@@ -40,10 +40,10 @@
 - Upgraded TypeScript from four [CHECK] mixed 5.x versions to 6.0.3 across backend Lambdas, CloudFront viewer-request code and web UI, and fixed 2 [CHECK] latent faults an incomplete type-check had hidden. (2026)
 
 ## API gateway and identity
-- Built a .NET YARP API gateway to replace Kong ahead of Kong OSS end-of-support, with direct AWS Lambda proxying, claim forwarding, 6 MB [CHECK] payload limits and OpenTelemetry tracing. (2026)
+- Built a .NET 11 YARP API gateway to replace Kong ahead of Kong OSS end-of-support, with direct AWS Lambda proxying, claim forwarding, 150 MB gateway payloads (6 MB on direct Lambda proxying) and OpenTelemetry tracing. (2026)
 - Replaced AWS API Gateway with self-hosted Kong on ECS to lift payload size limits, mapped every API, scripted API key and user migration, and moved the legacy terminology domain via key-auth and ACL plugins. (2023)
 - Built a custom Kong plugin in Lua that mints 10-minute [CHECK] JWTs with per-consumer permission and role claims for upstream services in place of legacy bearer tokens, with keys in Secrets Manager and a JWKS endpoint. (2023)
-- Cut credential revocation lag from up to 3 hours [CHECK] to immediate across gateway instances with HybridCache, a Redis L2 and a pub/sub invalidation bus, bounded by a 5-minute [CHECK] backstop TTL. (2026)
+- Cut credential revocation lag from up to 3 hours [CHECK] to immediate across gateway instances with HybridCache, a Redis L2 and a pub/sub invalidation bus, bounded by a 5-minute backstop TTL. (2026)
 - Closed 6 [CHECK] ship-blocking trust-boundary defects in the .NET API gateway, including leaked client credentials, unauthenticated routes, JWKS SSRF and missing admin checks. (2026)
 - Fixed all 63 [CHECK] critical, high and medium findings from a full gateway code review test-first and closed privilege escalation in usage-credit, permission and credential-rotation endpoints. (2026)
 - Designed fine-grained resource:action API permissions for the .NET API gateway across 6 [CHECK] resources, built with Claude Code, with wildcards and a grant-level guard that blocks privilege escalation. (2026)
@@ -65,6 +65,7 @@
 - Onboarded partner and customer integrations through change-controlled Kong consumer, ACL and API key configuration, including an academic medical center, a national research program, a health plan and a health system client. (2024-2026)
 
 ## Cloud infrastructure and IaC
+- Designed and deployed an Azure hub-and-spoke virtual network with VPN access for internal resources and a centralized egress firewall in a consulting engagement.
 - Containerized the Terminology API on AWS ECS with Terraform, with EFS term storage synced from S3 and canary-header ALB routing, then moved it into its own AWS account and retired the old deployment. (2021-2022)
 - Built service-to-service networking for the internal event-query platform across 8 [CHECK] environments (4 [CHECK] clients, QA and prod), with external SigV4 and JWT traffic through API Gateway and in-VPC IAM traffic through VPC Lattice. (2026)
 - Expanded the multi-account AWS organization in Terraform: an Organization Manager role with 4 [CHECK] scoped IAM policies, a security account, and dedicated accounts for public infrastructure, the API portal and an HL7 standardization API. (2019-2022)
@@ -204,7 +205,7 @@
 - Built the .NET API gateway admin web UI in Svelte and TypeScript with Keycloak OIDC PKCE sign-in, memory-only tokens and an nginx same-origin proxy, so the management API needs no CORS. (2026)
 - Shipped API gateway admin pages for consumers, organizations and memberships (search, create, edit, enable, delete) with in-page confirmations, race-safe searches and keyboard focus handling. (2026)
 - Built an API key section that issues, rotates and revokes consumer keys and shows each new key only once, never in browser storage, the URL or the console. (2026)
-- Added a Usage page with dependency-free SVG request graphs over 3 [CHECK] time ranges, plus a consumer credit balance view and a validated Add credits form. (2026)
+- Added a Usage page with dependency-free SVG request graphs over 3 time ranges, plus a consumer credit balance view and a validated Add credits form. (2026)
 - Redesigned the triage trace viewer so each alert reads as a staged story beside a sticky grading rubric, and added a read-only DLQ browser across 4 [CHECK] client accounts. (2026)
 - Migrated the Orchestrate developer portal React front end from Create React App and Webpack to Vite and Rollup, with stricter ESLint rules that surfaced and fixed latent bugs across nearly every file. (2023)
 - Cut initial developer portal page load by code-splitting a large analytics view component into an on-demand bundle, out of the main index bundle. (2023)
